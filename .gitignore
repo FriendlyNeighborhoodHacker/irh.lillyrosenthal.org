@@ -1,0 +1,9 @@
+# Secrets never go in git. The real file lives on the server at
+# ~/deploy/irh.lillyrosenthal.org.secrets/config.local.php
+config.local.php
+
+# Local preview site created by deploy/local-preview.sh
+.local/
+
+.DS_Store
+*.log
