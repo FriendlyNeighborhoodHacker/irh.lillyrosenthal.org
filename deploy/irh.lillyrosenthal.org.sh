@@ -33,10 +33,12 @@ SECRETS_DIR="$DEPLOY_DIR/$SITE.secrets"
 SECRETS="$SECRETS_DIR/config.local.php"
 WEBROOT="${IRH_WEBROOT:-$HOME/$SITE}"
 URL="${IRH_URL:-https://$SITE}"
-LOG="$DEPLOY_DIR/$SITE.log"
+LOG_DIR="$DEPLOY_DIR/deploy.logs"
+LOCK_DIR="$DEPLOY_DIR/locks"
+LOG="$LOG_DIR/$SITE.deploy.log"
 THEME="irh"
 
-mkdir -p "$DEPLOY_DIR"
+mkdir -p "$DEPLOY_DIR" "$LOG_DIR" "$LOCK_DIR"
 
 # Log everything; also show it on screen when run by hand.
 if [ -t 1 ]; then
@@ -47,7 +49,7 @@ fi
 
 # One deploy at a time. A second push waits for the first deploy to finish.
 if command -v flock > /dev/null 2>&1; then
-	exec 9> "$DEPLOY_DIR/$SITE.lock"
+	exec 9> "$LOCK_DIR/$SITE.lock"
 	flock 9
 fi
 

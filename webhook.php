@@ -86,7 +86,7 @@ if ( ! function_exists( 'exec' ) ) {
 }
 
 // Run in the background so GitHub gets its answer right away. The script
-// writes its own log to ~/deploy/irh.lillyrosenthal.org.log.
+// writes its own log to ~/deploy/deploy.logs/irh.lillyrosenthal.org.deploy.log.
 exec( 'nohup /bin/bash ' . escapeshellarg( $script ) . ' > /dev/null 2>&1 &' );
 
 irh_webhook_reply( 202, 'Deploy started.' );

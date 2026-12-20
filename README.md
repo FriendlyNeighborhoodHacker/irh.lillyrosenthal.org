@@ -71,7 +71,7 @@ start over.
    - writes `DEPLOYED` (date, time and git revision) into the web root, visible
      at <https://irh.lillyrosenthal.org/DEPLOYED>
 
-The log is at `~/deploy/irh.lillyrosenthal.org.log`. Posts, tags, works cited
+The log is at `~/deploy/deploy.logs/irh.lillyrosenthal.org.deploy.log`. Posts, tags, works cited
 and uploaded images live in the database and `wp-content/uploads/` on the
 server; deploys never touch them.
 
@@ -170,7 +170,7 @@ seconds.
 ## Troubleshooting
 
 - **Did my push deploy?** Check <https://irh.lillyrosenthal.org/DEPLOYED>, or on
-  the server: `tail -30 ~/deploy/irh.lillyrosenthal.org.log`.
+  the server: `tail -30 ~/deploy/deploy.logs/irh.lillyrosenthal.org.deploy.log`.
 - **Webhook shows a red X in GitHub:** `403` means the Secret doesn't match
   `webhook_password`; `500` means the deploy script or `config.local.php` is
   missing on the server.
